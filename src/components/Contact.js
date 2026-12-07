@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import { Send, Mail, Phone, MapPin } from 'lucide-react';
 import './Contact.css';
 
@@ -10,22 +11,86 @@ const Contact = () => {
     message: ''
   });
 
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState({ type: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    if (status.type) setStatus({ type: '', message: '' });
     setFormData(prev => ({
       ...prev,
       [name]: value
     }));
   };
 
-  const handleSubmit = (e) => {
+  const validateForm = () => {
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const subject = formData.subject.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || !subject || !message) {
+      return 'Please complete all fields.';
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return 'Please enter a valid email address.';
+    }
+
+    return '';
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
-    const mailto = `mailto:infotechraj2005@gmail.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailto;
-    setSubmitted(true);
+    if (isSubmitting) return;
+
+    const validationError = validateForm();
+    if (validationError) {
+      setStatus({ type: 'error', message: validationError });
+      return;
+    }
+
+    const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+    const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus({
+        type: 'error',
+        message: 'Email service is not configured. Please try again later.'
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    setStatus({ type: '', message: '' });
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: formData.name.trim(),
+          from_email: formData.email.trim(),
+          subject: formData.subject.trim(),
+          message: formData.message.trim()
+        },
+        { publicKey }
+      );
+
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setStatus({
+        type: 'success',
+        message: 'Thanks for your message! It has been sent successfully.'
+      });
+    } catch (error) {
+      setStatus({
+        type: 'error',
+        message: 'Unable to send your message. Please try again or email me directly.'
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -80,9 +145,10 @@ const Contact = () => {
           </div>
 
           <form className="contact-form slide-in-right" onSubmit={handleSubmit}>
-            {submitted && (
-              <div className="success-message">
-                ✓ Thanks for your message! I'll get back to you soon.
+            {status.message && (
+              <div className={status.type === 'success' ? 'success-message' : 'error-message'} role="alert">
+                {status.type === 'success' ? '✓ ' : '! '}
+                {status.message}
               </div>
             )}
 
@@ -138,8 +204,9 @@ const Contact = () => {
               ></textarea>
             </div>
 
-            <button type="submit" className="btn btn-submit">
-              Send Message <Send size={20} />
+            <button type="submit" className="btn btn-submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Sending...' : 'Send Message'}
+              <Send size={20} />
             </button>
           </form>
         </div>
