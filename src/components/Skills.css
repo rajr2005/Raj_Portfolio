@@ -51,8 +51,29 @@ body.dark-mode .skill-category {
 
 .skills-list {
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.skill-pill {
+  border-radius: 999px;
+  border: 1px solid rgba(102, 126, 234, 0.22);
+  background: rgba(102, 126, 234, 0.08);
+  color: #5966bd;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.skill-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(102, 126, 234, 0.16);
+}
+
+body.dark-mode .skill-pill {
+  color: #b7befa;
+  background: rgba(102, 126, 234, 0.16);
 }
 
 .skill-item {

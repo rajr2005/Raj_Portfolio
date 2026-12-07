@@ -27,6 +27,7 @@ const Navigation = ({ isDarkMode, toggleDarkMode }) => {
 
         <div className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
           <a href="#about" onClick={handleNavClick} className="nav-link">About</a>
+          <a href="#experience" onClick={handleNavClick} className="nav-link">Experience</a>
           <a href="#skills" onClick={handleNavClick} className="nav-link">Skills</a>
           <a href="#projects" onClick={handleNavClick} className="nav-link">Projects</a>
           <a href="#contact" onClick={handleNavClick} className="nav-link">Contact</a>

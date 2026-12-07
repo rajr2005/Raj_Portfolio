@@ -3,33 +3,14 @@ import './Skills.css';
 
 const Skills = () => {
   const skillCategories = [
-    {
-      category: 'Backend',
-      skills: [
-        { name: 'Java Spring Boot', level: 90 },
-        { name: 'Python Django', level: 88 },
-        { name: 'RESTful APIs', level: 92 },
-        { name: 'Microservices', level: 80 }
-      ]
-    },
-    {
-      category: 'Frontend',
-      skills: [
-        { name: 'React', level: 90 },
-        { name: 'JavaScript', level: 92 },
-        { name: 'HTML/CSS', level: 93 },
-        { name: 'Responsive Design', level: 91 }
-      ]
-    },
-    {
-      category: 'Database & Tools',
-      skills: [
-        { name: 'MySQL', level: 88 },
-        { name: 'Git', level: 85 },
-        { name: 'Docker', level: 75 },
-        { name: 'Maven/Gradle', level: 82 }
-      ]
-    }
+    { category: 'Programming Languages', skills: ['Java', 'Python', 'JavaScript (ES6+)', 'C', 'C++'] },
+    { category: 'Frameworks and Libraries', skills: ['Spring Boot', 'Spring MVC', 'Django', 'React.js', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'] },
+    { category: 'Frontend Development', skills: ['HTML5', 'CSS3', 'Responsive Web Design', 'Cross-Browser Compatibility'] },
+    { category: 'Backend and API Development', skills: ['RESTful API Design', 'MVC Architecture', 'Microservices', 'Postman'] },
+    { category: 'Database', skills: ['MySQL', 'SQL', 'Database Design', 'Query Optimization', 'Stored Procedures'] },
+    { category: 'Security and Authentication', skills: ['OAuth 2.0', 'JWT', 'Bearer Tokens', 'API Keys', 'Role-Based Access Control'] },
+    { category: 'Data Analytics', skills: ['Data Cleaning', 'Data Preprocessing', 'Exploratory Data Analysis (EDA)', 'Statistical Analysis', 'Data Interpretation', 'KPI Reporting', 'Data Visualization'] },
+    { category: 'Tools and Platforms', skills: ['Git', 'GitHub', 'Maven', 'VS Code', 'IntelliJ IDEA', 'Jupyter Notebook', 'Microsoft Excel'] }
   ];
 
   return (
@@ -43,15 +24,7 @@ const Skills = () => {
               <h3>{category.category}</h3>
               <div className="skills-list">
                 {category.skills.map((skill, idx) => (
-                  <div key={idx} className="skill-item">
-                    <div className="skill-header">
-                      <span className="skill-name">{skill.name}</span>
-                      <span className="skill-percentage">{skill.level}%</span>
-                    </div>
-                    <div className="skill-bar">
-                      <div className="skill-progress" style={{ width: `${skill.level}%` }}></div>
-                    </div>
-                  </div>
+                  <span key={idx} className="skill-pill">{skill}</span>
                 ))}
               </div>
             </div>
@@ -71,7 +44,6 @@ const Skills = () => {
             <span className="tech-tag">CSS3</span>
             <span className="tech-tag">MySQL</span>
             <span className="tech-tag">Git</span>
-            <span className="tech-tag">Docker</span>
             <span className="tech-tag">REST APIs</span>
           </div>
         </div>

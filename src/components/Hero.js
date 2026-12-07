@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowRight, Download, Github, Linkedin, Mail } from 'lucide-react';
 import './Hero.css';
 
 const Hero = () => {
@@ -8,19 +8,26 @@ const Hero = () => {
       <div className="container hero-container">
         <div className="hero-content fade-in-up">
           <h1 className="hero-title">
-            Hi, I'm <span className="name-highlight">Raj R</span>
+            <span className="name-highlight">RAJ R</span>
           </h1>
-          <p className="hero-subtitle">Full Stack Developer | Java Spring Boot | Python Django | React</p>
+          <p className="hero-subtitle">Full Stack Developer</p>
+          <p className="hero-stack">Java | Python | Spring Boot | Django | React.js | Data Analytics</p>
           <p className="hero-description">
-            Building elegant solutions with modern technologies. Passionate about creating seamless user experiences and robust backend systems.
+            Building scalable web applications, developing powerful backend systems and transforming data into meaningful insights.
           </p>
 
           <div className="hero-cta">
             <a href="#projects" className="btn btn-primary">
-              View My Work <ArrowRight size={20} />
+              View My Projects <ArrowRight size={20} />
+            </a>
+            <a href="/RAJ_R_Full_Stack_Developer_Resume.pdf" className="btn btn-secondary" download>
+              Full Stack Resume <Download size={20} />
+            </a>
+            <a href="/RAJ_R_Data_Analyst_Resume.pdf" className="btn btn-secondary" download>
+              Data Analyst Resume <Download size={20} />
             </a>
             <a href="#contact" className="btn btn-secondary">
-              Get In Touch
+              Contact Me
             </a>
           </div>
 
@@ -28,7 +35,7 @@ const Hero = () => {
             <a href="https://github.com/rajr2005" target="_blank" rel="noopener noreferrer" className="social-icon" title="GitHub">
               <Github size={24} />
             </a>
-            <a href="https://www.linkedin.com/in/r-raj-620638298?" target="_blank" rel="noopener noreferrer" className="social-icon" title="LinkedIn">
+            <a href="https://linkedin.com/in/r-raj-620638298" target="_blank" rel="noopener noreferrer" className="social-icon" title="LinkedIn">
               <Linkedin size={24} />
             </a>
             <a href="mailto:infotechraj2005@gmail.com" className="social-icon" title="Email">

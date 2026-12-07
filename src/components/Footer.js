@@ -19,6 +19,7 @@ const Footer = () => {
             <ul>
               <li><a href="#home">Home</a></li>
               <li><a href="#about">About</a></li>
+              <li><a href="#experience">Experience</a></li>
               <li><a href="#skills">Skills</a></li>
               <li><a href="#projects">Projects</a></li>
               <li><a href="#contact">Contact</a></li>
@@ -28,9 +29,8 @@ const Footer = () => {
           <div className="footer-section">
             <h4>Social</h4>
             <ul>
-              <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-              <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+              <li><a href="https://github.com/rajr2005" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="https://linkedin.com/in/r-raj-620638298" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
               <li><a href="mailto:infotechraj2005@gmail.com">Email</a></li>
             </ul>
           </div>

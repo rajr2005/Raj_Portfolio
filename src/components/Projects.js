@@ -6,30 +6,44 @@ const Projects = () => {
   const projects = [
     {
       title: 'Attendance Management System',
-      description: 'A comprehensive attendance tracking system with real-time updates, automated reports, and user-friendly dashboard for educational institutions.',
+      description: 'Developed a full-stack attendance management system with real-time attendance tracking and reporting.',
       technologies: ['Java Spring Boot', 'React', 'MySQL', 'REST APIs'],
       image: '📊',
-      features: ['Real-time tracking', 'Automated reports', 'Dashboard analytics', 'User authentication'],
+      features: ['Attendance tracking and management', 'Secure REST APIs', 'Role-based access control', 'Frontend-backend integration', 'Responsive user interface'],
       
       github: 'https://github.com/rajr2005/Attendance-Management'
     },
     {
-      title: 'Institute Video Management',
-      description: 'A video management platform for educational institutions with video upload, categorization, streaming, and advanced search capabilities.',
-      technologies: ['Python Django', 'React', 'MySQL', 'Video streaming'],
+      title: 'Institute Video Management System',
+      description: 'Developed a multi-role institute video management platform for organizing and managing educational video content.',
+      technologies: ['Python', 'Django', 'MySQL', 'React.js'],
       image: '🎥',
-      features: ['Video upload & streaming', 'Categories & tags', 'Search functionality', 'User management'],
+      features: ['Admin, Teacher and Student roles', 'Role-based permissions', 'Secure video uploads', 'Subject-wise video categorization', 'Controlled video access'],
       
       github: 'https://github.com/rajr2005/Institute-Video-Management'
     },
     {
       title: 'API Creator (MockAPI)',
-      description: 'A powerful tool to create mock APIs quickly without backend knowledge. Generate JSON endpoints, manage data, and test integrations seamlessly.',
-      technologies: ['Java Spring Boot', 'React', 'MySQL', 'JSON processing'],
+      description: 'Built a dynamic API mocking tool that allows developers to simulate API endpoints for frontend and backend testing.',
+      technologies: ['Java', 'Spring Boot', 'REST API'],
       image: '⚙️',
-      features: ['Quick API generation', 'JSON endpoint management', 'Data storage', 'API testing tools'],
+      features: ['Dynamic API endpoint creation', 'Flexible request and response handling', 'Support for multiple HTTP methods', 'Custom response payloads', 'Frontend development without waiting for backend readiness'],
       
       github: 'https://github.com/rajr2005/Api-Creator'
+    },
+    {
+      title: 'Sales Data Analysis and Insights Dashboard',
+      description: 'Analyzed sales datasets to identify business trends, revenue patterns and top-performing product categories.',
+      technologies: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
+      image: '📈',
+      features: ['Data cleaning and preprocessing', 'Exploratory Data Analysis', 'Revenue trend analysis', 'Seasonal pattern identification', 'KPI visualization', 'Business insights and reporting']
+    },
+    {
+      title: 'Student Performance and Attendance Analytics',
+      description: 'Developed an analytics pipeline to study student attendance and academic performance.',
+      technologies: ['Python', 'Pandas', 'Matplotlib', 'Seaborn'],
+      image: '🎓',
+      features: ['Student attendance analysis', 'Academic performance analysis', 'Trend identification', 'Summary statistics', 'Visual reports', 'Identification of potentially at-risk students']
     }
   ];
 
@@ -63,13 +77,14 @@ const Projects = () => {
                 ))}
               </div>
 
-              <div className="project-links">
-                
-                <a href={project.github} className="project-link" title="GitHub">
-                  <Github size={18} />
-                  <span>GitHub</span>
-                </a>
-              </div>
+              {project.github && (
+                <div className="project-links">
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link" title="GitHub">
+                    <Github size={18} />
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              )}
             </div>
           ))}
         </div>

@@ -22,11 +22,10 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Here you would typically send the data to a backend
-    console.log('Form submitted:', formData);
+    const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
+    const mailto = `mailto:infotechraj2005@gmail.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
     setSubmitted(true);
-    setFormData({ name: '', email: '', subject: '', message: '' });
-    setTimeout(() => setSubmitted(false), 5000);
   };
 
   return (
@@ -72,7 +71,7 @@ const Contact = () => {
                 <a href="https://github.com/rajr2005" target="_blank" rel="noopener noreferrer" className="social-link-large">
                   GitHub
                 </a>
-                <a href="https://www.linkedin.com/in/r-raj-620638298?" target="_blank" rel="noopener noreferrer" className="social-link-large">
+                <a href="https://linkedin.com/in/r-raj-620638298" target="_blank" rel="noopener noreferrer" className="social-link-large">
                   LinkedIn
                 </a>
                 

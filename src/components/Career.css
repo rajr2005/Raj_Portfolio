@@ -1,0 +1,150 @@
+.career {
+  background: rgba(102, 126, 234, 0.05);
+}
+
+.career-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 2rem;
+}
+
+.career-side {
+  display: grid;
+  gap: 2rem;
+}
+
+.experience-card,
+.qualification-card {
+  background: #fff;
+  border: 1px solid rgba(102, 126, 234, 0.14);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 12px 35px rgba(31, 41, 55, 0.08);
+}
+
+body.dark-mode .experience-card,
+body.dark-mode .qualification-card {
+  background: #2d3142;
+  border-color: rgba(154, 165, 255, 0.18);
+}
+
+.career-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.career-heading h3,
+.career-heading p {
+  margin: 0;
+}
+
+.career-heading p {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.career-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.career-meta,
+.qualification-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: #777;
+  margin-bottom: 1.25rem;
+}
+
+.career-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+body.dark-mode .career-meta,
+body.dark-mode .qualification-meta {
+  color: #bbb;
+}
+
+.responsibility-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 1.25rem;
+  padding-left: 1.1rem;
+  color: #555;
+}
+
+body.dark-mode .responsibility-list {
+  color: #c4c4c4;
+}
+
+.qualification-meta strong {
+  color: #667eea;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  margin: 1.25rem 0;
+}
+
+.score-grid div {
+  min-height: 100px;
+  border-radius: 12px;
+  background: rgba(102, 126, 234, 0.09);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.75rem;
+}
+
+.score-grid strong {
+  color: #667eea;
+  font-size: 1.25rem;
+}
+
+.score-grid span {
+  font-size: 0.78rem;
+  color: #777;
+}
+
+.certification {
+  border-top: 1px solid rgba(102, 126, 234, 0.15);
+  padding-top: 1.25rem;
+}
+
+.certification h4,
+.certification p,
+.certification small {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .career-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .experience-card,
+  .qualification-card {
+    padding: 1.25rem;
+  }
+
+  .responsibility-list,
+  .score-grid {
+    grid-template-columns: 1fr;
+  }
+}
