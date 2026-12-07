@@ -10,8 +10,7 @@ const Hero = () => {
           <h1 className="hero-title">
             <span className="name-highlight">RAJ R</span>
           </h1>
-          <p className="hero-subtitle">Full Stack Developer</p>
-          <p className="hero-stack">Java | Python | Spring Boot | Django | React.js | Data Analytics</p>
+          <p className="hero-subtitle">Full Stack Developer | Java Spring Boot | Python Django | React</p>
           <p className="hero-description">
             Building scalable web applications, developing powerful backend systems and transforming data into meaningful insights.
           </p>
